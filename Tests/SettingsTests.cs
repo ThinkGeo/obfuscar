@@ -33,6 +33,30 @@ namespace ObfuscarTests
     public class SettingsTests
     {
         [Fact]
+        public void NamespacePrefixDefaultsToEmpty()
+        {
+            var settings = new Settings(new Variables());
+
+            NameMaker.DetermineChars(settings);
+
+            Assert.Equal(string.Empty, settings.NamespacePrefix);
+            Assert.Equal("A", NameMaker.UniqueNamespace(0));
+        }
+
+        [Fact]
+        public void NamespacePrefixIsAddedToGeneratedNamespaces()
+        {
+            var variables = new Variables();
+            variables.Add("NamespacePrefix", "ThinkGeoObfuscated");
+            var settings = new Settings(variables);
+
+            NameMaker.DetermineChars(settings);
+
+            Assert.Equal("ThinkGeoObfuscated", settings.NamespacePrefix);
+            Assert.Equal("ThinkGeoObfuscated.A", NameMaker.UniqueNamespace(0));
+        }
+
+        [Fact]
         public void CheckCannotObfuscateSigned()
         {
 #if NETCOREAPP

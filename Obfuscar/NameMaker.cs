@@ -33,6 +33,7 @@ namespace Obfuscar
     static class NameMaker
     {
         static string uniqueChars;
+        static string namespacePrefix;
         static int numUniqueChars;
         const string defaultChars = "AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz";
 
@@ -127,11 +128,16 @@ namespace Obfuscar
 
         public static string UniqueNamespace(int index)
         {
-            return UniqueName(index / numUniqueChars, ".");
+            string uniqueNamespace = UniqueName(index / numUniqueChars, ".");
+            return string.IsNullOrWhiteSpace(namespacePrefix)
+                ? uniqueNamespace
+                : namespacePrefix + "." + uniqueNamespace;
         }
 
         internal static void DetermineChars(Settings settings)
         {
+            namespacePrefix = settings.NamespacePrefix;
+
             if (!string.IsNullOrWhiteSpace(settings.CustomChars))
             {
                 uniqueChars = settings.CustomChars;

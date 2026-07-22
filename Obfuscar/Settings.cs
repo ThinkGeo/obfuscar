@@ -56,6 +56,7 @@ namespace Obfuscar
             AnalyzeXaml = XmlConvert.ToBoolean(vars.GetValue("AnalyzeXaml", "false"));
             SkipGenerated = XmlConvert.ToBoolean(vars.GetValue("SkipGenerated", "false"));
             CustomChars = vars.GetValue("CustomChars", "");
+            NamespacePrefix = vars.GetValue("NamespacePrefix", "");
         }
 
         public bool RegenerateDebugInfo { get; }
@@ -99,5 +100,7 @@ namespace Obfuscar
         public bool SkipGenerated { get; }
 
         public string CustomChars { get; }
+
+        public string NamespacePrefix { get; }
     }
 }
